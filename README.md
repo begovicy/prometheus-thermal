@@ -1,7 +1,3 @@
-<p align="center">
-  <img src="assets/cover.png" width="100%" alt="prometheus-thermal research project cover" />
-</p>
-
 # prometheus-thermal
 
 Conservative transient heat-conduction experiments for layered thermal storage, insulation and materials research. A dependency-free, one-dimensional finite-volume solver with implicit integration, interface thermal resistance and reproducible analytical benchmarks.
@@ -37,12 +33,10 @@ MIT licensed; public source and tests. See [security policy](SECURITY.md).
 
 ## Computational demonstration
 
-![Transient heat conduction across two illustrative material layers.](assets/demo.gif)
+[Watch the simulation GIF](assets/demo.gif)
 
 Transient heat conduction across two illustrative material layers. This animation is generated from the implementation and its documented example, not a measured physical or clinical experiment. [MP4 video](assets/demo.mp4) | [Result still](assets/result.png) | [Open media generation source](https://github.com/begovicy/begovicy/blob/main/tools/render_media.py).
 
-## Actual command-line output
+## Example output
 
-![Captured output from a real execution of the CLI](assets/cli-preview.png)
-
-This image renders an excerpt of actual output, not a separate graphical interface. [Full captured output](assets/cli-output.txt) · [Reproduction script and example fixtures](https://github.com/begovicy/begovicy/blob/main/tools/capture_cli.py). The capture uses public or fabricated example inputs; temporary directory paths are redacted.
+[Captured CLI output](assets/cli-output.txt) from the documented example. [Reproduction script](https://github.com/begovicy/begovicy/blob/main/tools/capture_cli.py).
