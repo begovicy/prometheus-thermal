@@ -1,0 +1,30 @@
+{
+  "schema": 1,
+  "layers": [
+    {
+      "thickness": 0.02,
+      "conductivity": 1.2,
+      "capacity": 1800000,
+      "cells": 20,
+      "initial": 300
+    },
+    {
+      "thickness": 0.05,
+      "conductivity": 0.04,
+      "capacity": 35000,
+      "cells": 30,
+      "initial": 300
+    }
+  ],
+  "left": {
+    "kind": "temperature",
+    "value": 350
+  },
+  "right": {
+    "kind": "temperature",
+    "value": 290
+  },
+  "duration": 3600,
+  "steps": 600,
+  "method": "backward-euler"
+}

@@ -1,0 +1,33 @@
+{
+  "case": "insulated homogeneous slab cosine mode",
+  "results": [
+    {
+      "cells": 16,
+      "steps": 64,
+      "max_error_K": 0.011692601448544337,
+      "observed_order": null,
+      "energy_balance_residual_J_m2": -1.1368683772161603e-13
+    },
+    {
+      "cells": 32,
+      "steps": 256,
+      "max_error_K": 0.0029466382245573186,
+      "observed_order": 1.9884540974531104,
+      "energy_balance_residual_J_m2": -8.526512829121202e-13
+    },
+    {
+      "cells": 64,
+      "steps": 1024,
+      "max_error_K": 0.0007381366348795382,
+      "observed_order": 1.9971101432197833,
+      "energy_balance_residual_J_m2": -5.7411853049416095e-12
+    },
+    {
+      "cells": 128,
+      "steps": 4096,
+      "max_error_K": 0.00018462664542084894,
+      "observed_order": 1.9992771166054222,
+      "energy_balance_residual_J_m2": -2.5920599000528455e-11
+    }
+  ]
+}
