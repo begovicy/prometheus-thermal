@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="assets/cover.png" width="100%" alt="prometheus-thermal research project cover" />
+</p>
+
 # prometheus-thermal
 
 Conservative transient heat-conduction experiments for layered thermal storage, insulation and materials research. A dependency-free, one-dimensional finite-volume solver with implicit integration, interface thermal resistance and reproducible analytical benchmarks.
@@ -30,3 +34,9 @@ See [numerical method](docs/numerics.md) for the discretization and verification
 One-dimensional planar conduction, constant material properties, no phase change, thermal radiation, fluid flow, contact resistance, geometry change or electrochemistry. Crank-Nicolson can oscillate with large timesteps; use refinement and backward Euler when appropriate. Conservation is necessary but not sufficient for accuracy. No hardware design, battery safety, aerospace or medical certification. Do not use for safety-critical thermal engineering without expert validation.
 
 MIT licensed; public source and tests. See [security policy](SECURITY.md).
+
+## Computational demonstration
+
+![Transient heat conduction across two illustrative material layers.](assets/demo.gif)
+
+Transient heat conduction across two illustrative material layers. This animation is generated from the implementation and its documented example, not a measured physical or clinical experiment. [MP4 video](assets/demo.mp4) | [Result still](assets/result.png) | [Open media generation source](https://github.com/begovicy/begovicy/blob/main/tools/render_media.py).
