@@ -40,3 +40,7 @@ Transient heat conduction across two illustrative material layers. This animatio
 ## Example output
 
 [Captured CLI output](assets/cli-output.txt) from the documented example. [Reproduction script](https://github.com/begovicy/begovicy/blob/main/tools/capture_cli.py).
+
+### Analysis extension
+
+The flux_profile report exposes face positions, signed rightward heat flux, net inward boundary power and each cell's net power at the final state. These are model results, not physical measurements.

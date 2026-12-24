@@ -61,6 +61,20 @@ class ThermalModel:
         self.forcing[-1]+=self.gr*right.value if self.gr else right.value
         self.diag=[(self.g[i-1] if i else self.gl)+(self.g[i] if i<self.n-1 else self.gr) for i in range(self.n)]
 
+    def flux_profile(self,t):
+        """Positive face flux points right; cell power includes volumetric heating."""
+        t=list(t)
+        if len(t)!=self.n:raise ValueError("temperature vector length mismatch")
+        t=[number(v,0,1e6,"temperature") for v in t]
+        left=self.gl*(self.left.value-t[0]) if self.gl else self.left.value
+        right=self.gr*(t[-1]-self.right.value) if self.gr else -self.right.value
+        faces=[left]+[g*(a-b) for g,a,b in zip(self.g,t,t[1:])]+[right]
+        positions=[0.0]
+        for dx in self.width:positions.append(positions[-1]+dx)
+        return {"face_positions_m":positions,"face_flux_W_m2":faces,
+                "net_boundary_inward_W_m2":left-right,
+                "cell_net_power_W_m2":[a-b+q for a,b,q in zip(faces,faces[1:],self.q)]}
+
     def power(self,t):
         left=self.gl*(self.left.value-t[0]) if self.gl else self.left.value
         right=self.gr*(self.right.value-t[-1]) if self.gr else self.right.value
@@ -108,7 +122,7 @@ class ThermalModel:
             old=new
         final_energy=self.energy(old)
         return {"version":VERSION,"method":method,"duration_s":duration,"steps":steps,
-                "positions_m":self.x,"temperature_K":old,
+                "positions_m":self.x,"temperature_K":old,"flux_profile":self.flux_profile(old),
                 "initial_energy_J_m2":initial_energy,"final_energy_J_m2":final_energy,
                 "net_heat_J_m2":accumulated,
                 "energy_balance_residual_J_m2":final_energy-initial_energy-accumulated,
