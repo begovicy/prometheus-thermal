@@ -44,3 +44,15 @@ Transient heat conduction across two illustrative material layers. This animatio
 ### Analysis extension
 
 The flux_profile report exposes face positions, signed rightward heat flux, net inward boundary power and each cell's net power at the final state. These are model results, not physical measurements.
+
+### Advanced numerical diagnostics
+
+Temporal self-convergence compares the final temperature profiles at n, 2n and 4n steps on the same mesh. The two maximum absolute profile differences and observed order (null near numerical roundoff) are reported with each run and its flux profile. This is not a spatial convergence study or a certified absolute error bound.
+
+    python thermal.py simulate examples/layered.json --refine-time
+
+![Computed diagnostic walkthrough](docs/thermal-refinement.gif)
+
+[MP4](docs/thermal-refinement.mp4) | [Full-size result](docs/thermal-refinement.png)
+
+Reproduce with Python, Pillow and FFmpeg: python tools/render_diagnostics.py. The graphs use bundled illustrative inputs and actual numerical results.

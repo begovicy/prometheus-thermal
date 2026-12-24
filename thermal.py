@@ -128,6 +128,22 @@ class ThermalModel:
                 "energy_balance_residual_J_m2":final_energy-initial_energy-accumulated,
                 "max_step_balance_residual_J_m2":max_residual}
 
+    def refine_time(self,duration,steps,method="backward-euler"):
+        """Compare three time resolutions on the same mesh; not an error bound."""
+        if type(steps) is not int or not 1<=steps<=25000 or 7*steps*self.n>20_000_000:
+            raise ValueError("invalid refinement steps or total computational budget")
+        runs=[self.simulate(duration,steps*factor,method) for factor in (1,2,4)]
+        a,b,c=[r["temperature_K"] for r in runs]
+        d1=max(abs(x-y) for x,y in zip(a,b))
+        d2=max(abs(x-y) for x,y in zip(b,c))
+        floor=64*math.ulp(max(1.0,*map(abs,a),*map(abs,b),*map(abs,c)))
+        order=math.log2(d1)-math.log2(d2) if min(d1,d2)>floor else None
+        return {"method":method,"duration_s":runs[0]["duration_s"],"cells":self.n,
+                "positions_m":self.x,"runs":runs,
+                "coarse_to_medium_max_K":d1,"medium_to_fine_max_K":d2,
+                "observed_order":order,
+                "interpretation":"temporal self-convergence on fixed mesh, not an absolute error bound"}
+
 class Tridiagonal:
     """Factor symmetric strictly diagonally dominant tridiagonal matrix once."""
     def __init__(self,off,diag):
@@ -169,6 +185,7 @@ def main(argv=None):
     run=sub.add_parser("simulate")
     run.add_argument("config",type=Path)
     run.add_argument("--output",type=Path)
+    run.add_argument("--refine-time",action="store_true",help="compare n, 2n, and 4n time steps on the same mesh")
     sub.add_parser("benchmark")
     args=parser.parse_args(argv)
     try:
@@ -180,7 +197,8 @@ def main(argv=None):
             cfg=json.loads(raw)
             if cfg.get("schema")!=1:raise ValueError("unsupported schema")
             model=ThermalModel([Layer(**x) for x in cfg["layers"]],Boundary(**cfg["left"]),Boundary(**cfg["right"]))
-            result=model.simulate(cfg["duration"],cfg["steps"],cfg.get("method","backward-euler"))
+            method=model.refine_time if args.refine_time else model.simulate
+            result=method(cfg["duration"],cfg["steps"],cfg.get("method","backward-euler"))
             result["config_sha256"]=hashlib.sha256(raw).hexdigest()
         report=json.dumps(result,indent=2,allow_nan=False)+"\n"
         if args.command=="simulate" and args.output:
